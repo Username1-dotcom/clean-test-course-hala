@@ -10,6 +10,10 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: PyCharm Python Security Scanner
+        uses: tonybaloney/pycharm-security@1.25.1
   unit_test:
     needs: [security_test]
     runs-on: ubuntu-latest
