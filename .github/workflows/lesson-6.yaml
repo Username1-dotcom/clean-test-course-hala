@@ -4,18 +4,21 @@ on:
   push:
     branches:
       - lesson-6
+
 jobs:
-#  function_test:
-#    runs-on: ubuntu-latest
-#    defaults:
-#      run:
-#        working-directory: frontend
-#    steps:
-#      - uses: actions/checkout@v7.0.1
-#      - run: npm install
-#      - name: Run functional tests
-#        run: npm test -- --coverage --watchAll=false
   deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      # - run: npm install && npm run build
+      - name: Generate deployment package
+        run: zip -r deploy.zip build Dockerfile
+      - name: '**PLACEHOLDER** Deploy to Elastic Beanstalk.'
+        run: echo Placeholder for Deployment
+
   acceptance_test:
     needs: [deploy]
     runs-on: ubuntu-latest
@@ -31,22 +34,3 @@ jobs:
         with:
           name: cypress-videos
           path: frontend/cypress/videos
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v7.0.1
-#      - run: npm install && npm run build
-      - name: Generate deployment package
-        run: zip -r deploy.zip build Dockerfile
-      - name: '**PLACEHOLDER** Deploy to Elastic Beanstalk.'
-        run: echo Placeholder for Deployment
-#  security_test:
-#    needs: [deploy]
-#    runs-on: ubuntu-latest
-#    steps:
-#      - name: Dynamic Application Security Scan
-#        uses: zaproxy/action-baseline@v0.15.0
-#        with:
-#          target: 'http://hangryhippo.quantic.host/'
