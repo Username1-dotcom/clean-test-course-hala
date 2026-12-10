@@ -16,7 +16,7 @@ jobs:
 #      - name: Run functional tests
 #        run: npm test -- --coverage --watchAll=false
   deploy:
-    acceptance_test:
+  acceptance_test:
     needs: [deploy]
     runs-on: ubuntu-latest
     container: cypress/included:10.3.0
