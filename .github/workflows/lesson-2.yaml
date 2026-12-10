@@ -4,10 +4,15 @@ on:
   push:
     branches:
       - lesson-2
+  pull_request:
+    branches:
+      - lesson-2
 jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: [unit_test]
+    # Deploy only after code lands on lesson-2, never from a pull request
+    if: github.event_name == 'push'
     defaults:
       run:
         working-directory: backend
