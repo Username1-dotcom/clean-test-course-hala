@@ -1,24 +1,22 @@
+import pytest
+
 from api.controllers import Subtotal
-from django_mock_queries.query import MockSet, MockModel
+from tests.factories import order_of
 
-def test_SimpleCost():
-  #Arrange
-  order = MockSet()
-  order.add(MockModel(quantity=5, item=MockModel(price=1.0)))
-  order.add(MockModel(quantity=5, item=MockModel(price=1.0)))
-  order.add(MockModel(quantity=5, item=MockModel(price=1.0)))
-  #Act
+
+@pytest.mark.parametrize(
+  "lines, expected",
+  [
+    (((5, 1.0), (5, 1.0), (5, 1.0)), 15),
+    (((2, 3.5), (1, 4.5)), 11.5),
+    ((), 0),
+  ],
+  ids=["simple_cost", "complex_cost", "empty_order"],
+)
+def test_Subtotal(lines, expected):
+  # Arrange
+  order = order_of(*lines)
+  # Act
   cost = Subtotal.calculate(order)
-  #Assert
-  assert cost == 15
-
-
-def test_ComplexCost():
-  #Arrange
-  order = MockSet()
-  order.add(MockModel(quantity=2, item=MockModel(price=3.5)))
-  order.add(MockModel(quantity=1, item=MockModel(price=4.5)))
-  #Act
-  cost = Subtotal.calculate(order)
-  #Assert
-  assert cost == 11.5
+  # Assert
+  assert cost == pytest.approx(expected)
